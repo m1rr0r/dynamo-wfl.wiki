@@ -1,5 +1,5 @@
-# create Operation
-Effect: Create or update an item in Dynamo.
+Create or update an item in Dynamo.
+
 Determinism: deterministic
 
 ## Fixed input arguments

@@ -1,5 +1,4 @@
-# trigger Operation
-Effect: The trigger operation has no effect. It is used by the external system (D6S.Addon.Core.Workflow) to determine if the workflow logic have to execute.
+The trigger operation has no effect. It is used by the external system (D6S.Addon.Core.Workflow) to determine if the workflow logic have to execute.
 
 Determinism: deterministic
 
