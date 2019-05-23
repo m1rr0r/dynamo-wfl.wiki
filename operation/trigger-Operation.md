@@ -1,45 +1,40 @@
 The trigger operation has no effect. It is used by the external system (D6S.Addon.Core.Workflow) to determine if the workflow logic have to execute.
 
-Determinism: deterministic
+### Fixed input arguments
 
-## Fixed input arguments
-
-* Operation - (optional) the operation to match. If it is not supplied - match all operations.
-* Entity - (optional) the entity label to match. If it is not supplied - match all entities.
-* EntityName - (optional) the entity name to match. If it is not supplied - match all entities.
-* Property - (optional) the property name to match. If it is not supplied - match all properties.
-* PropertyLabel - (optional) the property label to match. If it is not supplied - match all properties.
-* Value - (optional) the textual value to match. If it is not supplied - match all values.
-* ValueId - (optional) the value as ID to match. If it is not supplied - match all values.
-* Sub-key 0 - (optional) in case of relational entity key, this is the single entity entity key that stands on the first place.
-* Sub-key 1 - (optional) in case of relational entity key, this is the single entity entity key that stands on the second place.
-* Sub-key 2 - (optional) in case of triple relational entity key, this is the single entity entity key that stands on the last place. Usually this is the Roles entity key in our default tenant configurations.
-* PipelineName - (optional) the name of the workflow pipeline that should carry on execution.
-* PipelineKey - (optional) the unique key within the workflow pipeline. This argument have meaning only if the designated workflow pipeline is of type unique.
-* ExecutionOrder - (optional) the relative execution order, regarding the rest of the workflows in the workflow pipeline. This argument have meaning only if the designated workflow pipeline is of type unique.
+* **Operation** - (optional) the operation to match.
+* **Entity** - (optional) the entity label to match.
+* **EntityName** - (optional) the entity name to match.
+* **Property** - (optional) the property name to match.
+* **PropertyLabel** - (optional) the property label to match.
+* **Value** - (optional) the textual value to match.
+* **ValueId** - (optional) the value as ID to match.
+* **Sub-key 0** - (optional) in case of relational entity key, this is the single entity entity key that stands on the first place.
+* **Sub-key 1** - (optional) in case of relational entity key, this is the single entity entity key that stands on the second place.
+* **Sub-key 2** - (optional) in case of triple relational entity key, this is the single entity entity key that stands on the last place. Usually this is the Roles entity key in our default tenant configurations.
+* **PipelineName** - (optional) the name of the workflow pipeline that should carry on execution.
+* **PipelineKey** - (optional) the unique key within the workflow pipeline. This argument have meaning only if the designated workflow pipeline is of type unique.
+* **ExecutionOrder** - (optional) the relative execution order, regarding the rest of the workflows in the workflow pipeline. This argument have meaning only if the designated workflow pipeline is of type unique.
 
 ### Non fixed input arguments: None.
 
 ### Pass-through arguments: The operation ignores the pass-through arguments.
 
-## Result
+### Result
 At run-time the values of the arguments are substituted with the actual values fired by the trigger. It also adds the following arguments:
 
 * **EntityKey** the entity key of the item.
 * **The XXX Parent** in case of relational entity, these arguments are the values of the parent entities in the relation.
 
-## Errors
-None.
-
-## Comments
+### Comments
 
 If no arguments are supplied, the trigger will match any trigger fired. At run-time the values of the arguments will be substituted with the actual values fired by the trigger.
 
 You can use the **Sub-key 0**, **Sub-key 1** and **Sub-key 2** arguments to designate a logic that will be executed only when certain entity is affected.
 
-## Examples
+### Examples
 
-When new contact is created, send email to stoyan@netage.bg with the name of the contact:
+When new contact is created, send email with the name of the contact:
 
     trigger
        Operation <- 'create'
@@ -54,7 +49,7 @@ When new contact is created, send email to stoyan@netage.bg with the name of the
         0 <- fetch.Full name
 
     email
-        To <- 'stoyan@netage.bg'
+        To <- 'john@netage.bg'
         Subject <- subject.Result
 
 Upon any event, create new activity with information about the trigger fired. This could be useful when trying to identify on what event to hook your workflow logic:

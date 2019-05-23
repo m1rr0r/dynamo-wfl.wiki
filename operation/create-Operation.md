@@ -1,23 +1,19 @@
 Create or update an item in Dynamo.
 
-Determinism: deterministic
+### Fixed input arguments
 
-## Fixed input arguments
+* **Entity** - (required) the name of the item to be created.
+* **KeyColumn** - (optional) the input argument to be used as key if it is going to update. Multiple columns should be separated with semicolon ( ; ).
 
-* Entity - (required) the name of the item to be created.
-* KeyColumn - (optional) the input argument to be used as key if it is going to update. Multiple columns should be separated with semicolon ( ; ).
-
-## Non fixed input arguments
+### Non fixed input arguments
 
 The names of all other arguments (if provided) are used as names of properties of the item. If {Exact} is appended to the property name it will be interpreted as instruction to overwrite the contents of a multi-select field instead of adding the values to any existing ones (the default).
 
-### Pass-through arguments: The operation ignores the pass-through arguments.
+### Result
 
-## Result
+* **ItemCreated** - the EntityKey of the item created.
 
-* ItemCreated - the EntityKey of the item created.
-
-## Errors
+### Errors
 
 * "This workflow item requires logged in user." - if there is no logged in user.
 * "Entity '{0}' is not defined." - it there is no entity with the supplied name.
@@ -25,7 +21,7 @@ The names of all other arguments (if provided) are used as names of properties o
 * "The specified file '{0}' is not allowed to be accessed." - if file upload or string file content is not located in the temp folder.
 * The Dynamo backend error in case of error occurred while the command is processed by the backend.
 
-## Comments
+### Comments
 
 The operation uses the Dynamo Import feature to create and update items.
 
@@ -35,7 +31,7 @@ The operations are executed by the currently logged on user or by the Dynamo Adm
 
 **Important note:** Workflow logic cannot be triggered by another workflow.
 
-## Examples
+### Examples
 
 Create a contact with name John Smith:
 
