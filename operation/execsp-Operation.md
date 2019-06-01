@@ -3,7 +3,7 @@ Executes a SQL stored procedure in the tenant's database and returns the first r
 ### Fixed input arguments
 
 * **Name** - (required) the name of the SQL stored procedure.
-TimeOutSeconds - (optional) the time-out in seconds. Default value is 30.
+* **TimeOutSeconds** - (optional) the time-out in seconds. Default value is 30.
 * **Top** - (optional) the maximum number of rows to return. Default value is 100.
 
 ### Non fixed input arguments
