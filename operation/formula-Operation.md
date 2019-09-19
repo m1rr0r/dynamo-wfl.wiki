@@ -15,7 +15,7 @@ All the non fixed arguments are passed to the C# formula like object[] args and 
 * .Net Framework run-time errors like Devision by zero, Null reference exceptions, security exceptions etc.
 
 ### Comments
-This operation compiles and executes a C# function with body, the provided text of the formula. Hence the "formula" needs to finish with "return" statement.
+This operation compiles and executes a C# function. The function's body is the text of the formula input argument. That is why the "formula" needs to finish with "return" statement.
 
 The code is executed as if placed in a C# function that returns an object and takes object[] as an agument:
 
